@@ -1,0 +1,26 @@
+{
+  "rows": [
+    "qwertyuiop",
+    "asdfghjkl",
+    "zxcvbnm",
+    "1234567890",
+    "!@#$%^&*()"
+  ],
+  "sequences": [
+    "abcdefghijklmnopqrstuvwxyz",
+    "0123456789"
+  ],
+  "common_patterns": [
+    "qwerty",
+    "asdf",
+    "zxcv",
+    "1qaz",
+    "qazwsx",
+    "1q2w3e",
+    "password",
+    "letmein",
+    "iloveyou",
+    "admin",
+    "welcome"
+  ]
+}

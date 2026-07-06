@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Env
+.env
+
+# Logs & generated reports (contain no plaintext passwords, but are
+# runtime artifacts, not source)
+logs/*.log
+reports/*.json
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

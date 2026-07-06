@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Strength Analyzer // DecodeLabs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
+  <header class="title-block">
+    <div class="title-block__left">
+      <h1 class="title-block__heading">PASSWORD STRENGTH<br />ANALYZER</h1>
+    </div>
+    <div class="title-block__meta">
+      <div class="meta-row"><span>PROJECT</span><strong>01 — DEFENSIVE LOGIC</strong></div>
+      <div class="meta-row"><span>TRACK</span><strong>JUNIOR ANALYST</strong></div>
+      <div class="meta-row"><span>STATUS</span><strong class="status-live">LIVE</strong></div>
+    </div>
+  </header>
+
+  <main class="workspace">
+
+    <section class="panel analyzer-card" aria-labelledby="analyzer-heading">
+      <h2 id="analyzer-heading" class="panel__label">INPUT TERMINAL</h2>
+      <label for="password-input" class="field-label">ENTER CANDIDATE PASSWORD</label>
+      <div class="input-row">
+        <input
+          id="password-input"
+          type="password"
+          autocomplete="new-password"
+          spellcheck="false"
+          placeholder="Enter Password"
+        />
+        <button id="toggle-visibility" type="button" class="btn-ghost" aria-label="Toggle password visibility">
+          <span data-state="show">SHOW</span>
+        </button>
+      </div>
+
+      <div class="strength-meter" role="img" aria-label="Password strength meter">
+        <div class="strength-meter__segment" data-segment="1"></div>
+        <div class="strength-meter__segment" data-segment="2"></div>
+        <div class="strength-meter__segment" data-segment="3"></div>
+      </div>
+      <div class="strength-readout">
+        <span id="strength-label" class="strength-label">AWAITING INPUT</span>
+        <span id="score-value" class="score-value">SCORE — / 100</span>
+      </div>
+
+      <ul class="checklist" id="checklist" aria-live="polite">
+        <li data-check="length">8+ characters</li>
+        <li data-check="upper">Uppercase letter</li>
+        <li data-check="lower">Lowercase letter</li>
+        <li data-check="digit">Number</li>
+        <li data-check="symbol">Symbol</li>
+        <li data-check="leak">Not a known-leaked password</li>
+        <li data-check="pattern">No keyboard/sequential pattern</li>
+      </ul>
+    </section>
+
+    <section class="panel readout-card" aria-labelledby="readout-heading">
+      <h2 id="readout-heading" class="panel__label">ENTROPY READOUT</h2>
+
+      <div class="dial">
+        <div class="dial__value" id="entropy-bits">0.0</div>
+        <div class="dial__unit">BITS OF ENTROPY</div>
+      </div>
+
+      <dl class="data-rows">
+        <div class="data-row">
+          <dt>CHARACTER POOL</dt>
+          <dd id="pool-size">0</dd>
+        </div>
+        <div class="data-row">
+          <dt>EST. OFFLINE CRACK TIME</dt>
+          <dd id="crack-time">—</dd>
+        </div>
+        <div class="data-row">
+          <dt>UNICODE DETECTED</dt>
+          <dd id="unicode-flag">NO</dd>
+        </div>
+      </dl>
+
+      <h3 class="panel__label panel__label--sub">RECOMMENDATIONS</h3>
+      <ul class="recommendations" id="recommendations">
+        <li class="recommendation-placeholder">Start typing to generate a live security assessment.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="footer-strip">
+    <span>VALIDATION BEFORE ENCRYPTION.</span>
+    <span class="footer-strip__sep">//</span>
+    <span>ANALYZED BY THIS SERVER ONLY — NEVER STORED OR LOGGED IN PLAINTEXT.</span><br>
+    <span>Created by @BARMA NAIK</span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
